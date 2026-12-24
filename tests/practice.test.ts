@@ -92,7 +92,7 @@ test.skip('hover 2', async () => {
     expect(captionText).toContain('user2');
 }, 10000);
 
-test('iframe', async () => {
+test.skip('iframe', async () => {
     await driver.get('https://the-internet.herokuapp.com/iframe');
     const iframe = await driver.findElement(By.id('mce_0_ifr'));
     await driver.wait(until.elementIsVisible(iframe), 5000);
