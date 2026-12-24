@@ -12,6 +12,7 @@ afterAll(async ()=> {
     await driver.quit();
 }, 30000);
 
+
 test('Sorting products from Z to A', async () => {
     await driver.get('https://www.saucedemo.com/');
     await driver.findElement(By.id('user-name')).sendKeys('standard_user');
@@ -19,9 +20,6 @@ test('Sorting products from Z to A', async () => {
     await driver.findElement(By.id('login-button')).click();
     
     await driver.wait(until.urlContains('/inventory.html'), 5000);
-    const currentURL = await driver.getCurrentUrl();
-
-    expect(currentURL).toContain('/inventory.html');
     const title = await driver.wait(until.elementLocated(By.css('[data-test="title"]')), 5000).getText();
     expect(title).toBe("Products");
 
@@ -32,3 +30,24 @@ test('Sorting products from Z to A', async () => {
     const firstProduct = await driver.wait(until.elementLocated(By.css('[data-test="inventory-item-name"]')), 5000).getText();
     expect(firstProduct).toBe("Test.allTheThings() T-Shirt (Red)");
 });
+
+
+test('Add two items to the cart', async () => {
+    await driver.get('https://www.saucedemo.com/');
+    await driver.findElement(By.id('user-name')).sendKeys('standard_user');
+    await driver.findElement(By.id('password')).sendKeys('secret_sauce');
+    await driver.findElement(By.id('login-button')).click();
+    
+    await driver.wait(until.urlContains('/inventory.html'), 5000);
+
+    await driver.findElement(By.css('[data-test="add-to-cart-sauce-labs-backpack"]')).click();
+    await driver.findElement(By.css('[data-test="add-to-cart-sauce-labs-bike-light"]')).click();
+    await driver.findElement(By.css('[data-test="shopping-cart-link"]')).click();
+
+    await driver.wait(until.urlContains('/cart.html'), 5000);
+    const itemsListLength = (await driver.wait(until.elementsLocated(By.css('[data-test="inventory-item"]')), 5000)).length;
+    
+    expect(itemsListLength).toBe(2);
+});
+
+
